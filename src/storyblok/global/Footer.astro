@@ -70,7 +70,11 @@ const showSocialsAsColumn = hasSocials && socialColumnIndex !== -1
           </p>
         )
       }
-      {hasSocials && !showSocialsAsColumn && <SocialLinks links={socialLinks} class="mt-4" />}
+      {
+        hasSocials && !showSocialsAsColumn && (
+          <SocialLinks links={socialLinks} class="mt-4" titlePrefix="Voir ma page" />
+        )
+      }
     </aside>
     {
       footerMenu.map((cat, index) => {
@@ -79,7 +83,7 @@ const showSocialsAsColumn = hasSocials && socialColumnIndex !== -1
             return (
               <nav aria-label={cat.name}>
                 <p class="footer-title opacity-100">{cat.name}</p>
-                <SocialLinks links={socialLinks} />
+                <SocialLinks links={socialLinks} titlePrefix="Voir ma page" />
               </nav>
             )
           }
